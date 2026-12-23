@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Demonstração interativa e fictícia do conceito Sesinho, case de HealthTech apresentado em hackathon.">
+<title>Sesinho — Demo interativa</title>
+<style>
+:root{--navy:#0b2448;--navy2:#123c6d;--blue:#2367cb;--teal:#16afa5;--mint:#d4f7ed;--yellow:#f8ce55;--ink:#173353;--muted:#5b7589;--line:#dce9ef;--paper:#f5f9fc;--white:#fff;--shadow:0 18px 55px #183e6020}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 5% 5%,#e4f3ff,transparent 45%),radial-gradient(ellipse at 98% 0%,#dff6ed,transparent 40%),var(--paper);color:var(--ink);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.45}button{font:inherit;cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offset:3px}header{max-width:1280px;margin:auto;padding:25px 28px 18px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.brand{display:flex;align-items:center;gap:11px;font-weight:800;font-size:26px;letter-spacing:-1.4px;color:var(--navy)}.brand b{color:var(--teal)}.mark{width:36px;height:36px;display:grid;place-items:center;background:var(--navy2);color:white;border-radius:13px;font-size:23px;font-weight:800;letter-spacing:0;box-shadow:0 6px 15px #123c6d30}.top-note{font-size:12px;font-weight:650;color:var(--muted);text-align:right}.top-note span{display:inline-block;margin-right:5px;width:8px;height:8px;border-radius:50%;background:var(--teal)}
+main{max-width:1280px;margin:0 auto;padding:12px 28px 24px;display:grid;grid-template-columns:minmax(320px,0.83fr) minmax(0,1.17fr);gap:24px;align-items:start}
+.intro{min-width:0}.intro-card{position:relative;background:linear-gradient(142deg,#09254c,#12487b 72%,#176d80);color:white;overflow:hidden;border-radius:26px;padding:34px;box-shadow:var(--shadow)}.intro-card:before{content:"";position:absolute;right:-85px;top:-95px;width:320px;height:320px;border:1px solid #8df4d73a;border-radius:50%;box-shadow:0 0 0 26px #c4f6ed0c,0 0 0 52px #c4f6ed09;pointer-events:none}.intro-card>*{position:relative}.eyebrow{font-size:12px;text-transform:uppercase;letter-spacing:.12em;font-weight:700;color:#a7e2e4;display:flex;align-items:center;gap:9px}.eyebrow:before{content:"";width:21px;height:3px;background:var(--yellow);border-radius:2px}.intro h1{font-size:clamp(33px,3.5vw,53px);line-height:1.04;letter-spacing:-.055em;margin:21px 0 17px;font-weight:750}.intro h1 em{font-style:normal;color:#63e0cb}.intro p{font-size:15px;max-width:425px;color:#d2e8f7;margin:0 0 28px}.steps{border-top:1px solid #ffffff29;padding-top:20px;display:grid;gap:16px}.step{display:flex;align-items:center;gap:12px;font-size:14px;color:#d3e7f7;transition:color .25s}.dot{width:31px;height:31px;flex-shrink:0;display:grid;place-items:center;font-size:13px;font-weight:700;border-radius:50%;border:1px solid #89c2e476;color:#b7daed;background:#163e62}.step.active{color:white;font-weight:700}.step.active .dot{background:var(--mint);border-color:var(--mint);color:#145e66;box-shadow:0 0 0 5px #b9ffed16}.step.done .dot{background:#2b9e9a;border-color:#60c8b4;color:white}
+.note-card,.flow-card{margin-top:18px;background:white;border:1px solid var(--line);border-radius:20px;padding:21px 23px;box-shadow:0 9px 30px #2a4e6d07}.note-card h2,.flow-card h2{font-size:15px;margin:0 0 12px}.note-card p{color:var(--muted);font-size:13px;line-height:1.55;margin:0}.flow{display:flex;align-items:center;gap:5px;flex-wrap:wrap}.flow span{border:1px solid #dfebf3;background:#f3f8fc;border-radius:7px;color:#294d6a;font-size:11px;padding:7px 9px;font-weight:700}.flow span.current{background:#d9f7ed;border-color:#9dddc9;color:#12675c}.flow i{font-style:normal;color:#7895aa;font-size:13px}.flow-foot{color:var(--muted);font-size:11px;margin:12px 0 0}
+.chat{background:white;border:1px solid #d5e5ef;border-radius:26px;box-shadow:var(--shadow);overflow:hidden;display:flex;flex-direction:column;min-height:710px}.chat-head{padding:19px 23px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:12px}.avatar{flex-shrink:0;width:48px;height:48px;display:grid;place-items:center;background:linear-gradient(150deg,#dcf8ef,#dcecff);border:1px solid #c7e9eb;border-radius:17px;color:#166b8f;font-size:30px;font-weight:750}.chat-name{font-size:17px;font-weight:750;letter-spacing:-.3px}.chat-sub{font-size:12px;color:var(--muted)}.reset{margin-left:auto;display:flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:10px;padding:9px 11px;background:white;color:#365a77;font-size:12px;font-weight:650}.reset:hover{background:#eef7ff}.transcript{padding:25px 24px 12px;flex:1;min-height:360px;max-height:410px;overflow:auto;display:flex;flex-direction:column;gap:16px;background:linear-gradient(#f7fbff,#f9fbfd);scroll-behavior:smooth}.time{display:flex;align-items:center;gap:12px;font-size:11px;color:#7c92a4;text-align:center;white-space:nowrap}.time:before,.time:after{content:"";height:1px;background:#e5edf1;flex:1}.message{max-width:88%;display:flex;flex-direction:column;gap:5px;animation:arrive .24s ease-out;align-self:flex-start}.message.user{align-self:flex-end}.message-label{font-size:11px;color:#5f788c;font-weight:650;padding:0 2px}.message.user .message-label{text-align:right}.bubble{white-space:pre-line;background:white;border:1px solid #dce8ef;border-radius:5px 17px 17px 17px;padding:13px 16px;font-size:14px;color:#254360;box-shadow:0 3px 10px #193f6505}.user .bubble{background:#e4f7f1;border-color:#c9e9de;border-radius:17px 5px 17px 17px;color:#124e48}.bubble p{margin:0}.actions{border-top:1px solid var(--line);padding:16px 20px 20px;min-height:186px}.actions-label{color:var(--muted);font-size:12px;font-weight:700;margin:0 0 11px}.options{display:grid;gap:8px}.option{display:flex;align-items:center;text-align:left;gap:10px;justify-content:space-between;border:1px solid #d7e6ee;border-radius:12px;color:#18456b;background:#f9fcff;padding:12px 14px;font-size:13px;font-weight:650;transition:background .18s,border .18s,transform .18s}.option:hover{background:#e6f6f5;border-color:#87cbbf;transform:translateY(-1px)}.option:after{content:"›";font-size:19px;line-height:1;color:#2b8c94}.option.primary{background:#123f72;color:white;border-color:#123f72}.option.primary:after{color:#9ce9de}.option.primary:hover{background:#1b568e}.disclaimer{background:#eef6fb;padding:13px 20px 15px;color:#526d83;font-size:11px;line-height:1.65;display:flex;gap:9px;align-items:start}.disclaimer strong{color:#244868}.info-icon{font-weight:700;color:#2c78a5}.status{font-size:12px;color:#147263;display:none;margin:0 0 9px;padding:10px 12px;border:1px solid #a9decd;border-radius:10px;background:#e4faf2}.status.show{display:block}
+footer{max-width:1280px;margin:0 auto;padding:8px 30px 25px;display:flex;justify-content:space-between;gap:10px;color:#678399;font-size:12px}footer a{color:#245b89}
+@keyframes arrive{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media(max-width:850px){header{padding:18px 17px 12px}main{display:flex;flex-direction:column;padding:10px 16px 20px;gap:16px}.intro,.chat{width:100%}.intro-card{padding:24px}.intro h1{font-size:35px;max-width:450px}.steps{display:flex;flex-wrap:wrap;gap:10px 15px}.step{font-size:12px;gap:7px}.dot{width:24px;height:24px;font-size:11px}.note-card,.flow-card{display:none}.chat{min-height:670px}.transcript{max-height:355px;min-height:310px;padding:20px 16px 13px}.chat-head{padding:15px 16px}.actions{padding:15px 14px 16px}.disclaimer{padding:13px 16px}.top-note{max-width:145px}footer{padding:5px 18px 20px;flex-wrap:wrap}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><span class="mark" aria-hidden="true">+</span>Sesinho<b>.</b></div>
+  <div class="top-note"><span></span> Demo de portfólio · Ambiente fictício</div>
+</header>
+<main>
+<section class="intro" aria-label="Sobre a demonstração">
+  <div class="intro-card">
+    <div class="eyebrow">Health AI &amp; Intelligent Automation</div>
+    <h1>Acolhimento digital, <em>mais próximo.</em></h1>
+    <p>Experimente uma simulação guiada de como o Sesinho poderia organizar solicitações e facilitar o contato com uma equipe humana.</p>
+    <div class="steps" aria-label="Etapas da demonstração">
+      <div class="step active" id="step0"><span class="dot">1</span>Acolhimento inicial</div>
+      <div class="step" id="step1"><span class="dot">2</span>Identificação de solicitação</div>
+      <div class="step" id="step2"><span class="dot">3</span>Encaminhamento simulado</div>
+    </div>
+  </div>
+  <section class="flow-card">
+    <h2>Arquitetura conceitual</h2>
+    <div class="flow"><span id="flow0" class="current">Canal</span><i>→</i><span id="flow1">API</span><i>→</i><span id="flow2">Automação</span><i>→</i><span id="flow3">Equipe humana</span></div>
+    <p class="flow-foot">Representação didática das etapas propostas, sem chamadas reais a APIs.</p>
+  </section>
+  <section class="note-card">
+    <h2>Sobre o projeto</h2>
+    <p>Conceito apresentado em hackathon. Esta experiência é uma reconstrução demonstrativa em HTML, CSS e JavaScript, com respostas predefinidas. Não representa um produto oficial ou um sistema clínico.</p>
+  </section>
+</section>
+<section class="chat" aria-label="Simulação de conversa">
+  <div class="chat-head"><div class="avatar" aria-hidden="true">✧</div><div><div class="chat-name">Sesinho</div><div class="chat-sub">Assistente demonstrativo</div></div><button class="reset" id="reset" type="button" aria-label="Reiniciar demonstração">↻ Reiniciar</button></div>
+  <div id="transcript" class="transcript" role="log" aria-live="polite" aria-relevant="additions"></div>
+  <div class="actions"><div id="status" class="status" role="status"></div><p class="actions-label" id="optionsLabel">Escolha como deseja continuar</p><div class="options" id="options" aria-labelledby="optionsLabel"></div></div>
+  <div class="disclaimer"><span class="info-icon">ⓘ</span><span><strong>Simulação, não atendimento de saúde.</strong> Nenhuma mensagem é enviada ou armazenada. Não informe dados pessoais. A demo não oferece diagnóstico, triagem clínica ou assistência em emergências.</span></div>
+</section>
+</main>
+<footer><span>Ana Rodrigues · Case de HealthTech e UX conversacional</span><span>Protótipo demonstrativo · sem integração ativa</span></footer>
+<script>
+"use strict";
+const chat=document.getElementById("transcript"),options=document.getElementById("options"),status=document.getElementById("status");
+const nodes={
+ welcome:{step:0,flow:0,reply:"Olá! Eu sou o Sesinho. 💙\nNesta demonstração, você pode explorar como seria o acolhimento digital e o encaminhamento para atendimento humano. Como podemos começar?",choices:[["Simular uma solicitação de atendimento","request"],["Conhecer o conceito do Sesinho","about"],["Entender a privacidade da demo","privacy"]]},
+ request:{step:1,flow:1,reply:"Certo! Vamos simular a identificação do seu pedido. Qual destas solicitações fictícias você deseja explorar?",choices:[["Falar com a equipe responsável","human"],["Pedir informações sobre serviços","info"],["Voltar às opções iniciais","menu"]]},
+ human:{step:1,flow:2,reply:"Entendi: você quer falar com a equipe. Na proposta original, a automação organizaria essa solicitação para encaminhamento. Podemos concluir o exemplo?",choices:[["Simular o encaminhamento","complete"],["Voltar aos tipos de solicitação","request"]]},
+ info:{step:1,flow:2,reply:"Entendi: você deseja informações sobre os serviços. Como esta é uma demonstração, não possuo acesso a horários, agendas ou serviços reais. Podemos simular o encaminhamento para quem poderia esclarecer?",choices:[["Simular encaminhamento à equipe","complete"],["Voltar aos tipos de solicitação","request"]]},
+ complete:{step:2,flow:3,reply:"Demonstração concluída! Neste exemplo, a solicitação seria encaminhada para que uma pessoa da equipe desse continuidade ao atendimento.\nNenhuma mensagem foi enviada de verdade.",status:"Fluxo simulado concluído — sem envio real",choices:[["Explorar outra solicitação","request"],["Recomeçar a experiência","restart"]]},
+ about:{step:0,flow:0,reply:"O Sesinho foi idealizado para combinar linguagem acessível, automação de processos e atendimento humano. A arquitetura proposta envolvia WhatsApp Cloud API, FastAPI, n8n e uma camada conversacional.",choices:[["Experimentar uma solicitação","request"],["Voltar às opções iniciais","menu"]]},
+ privacy:{step:0,flow:0,reply:"Esta versão não pede nome, telefone, sintomas ou outros dados pessoais. As respostas são predefinidas e executadas apenas no navegador. Não existe integração com o SESI ou atendimento real.",choices:[["Experimentar uma solicitação","request"],["Voltar às opções iniciais","menu"]]}
+};
+let current="welcome";
+function message(text,who){
+ const m=document.createElement("div");m.className="message"+(who==="user"?" user":"");
+ const name=document.createElement("div");name.className="message-label";name.textContent=who==="user"?"Você":"Sesinho";
+ const bubble=document.createElement("div");bubble.className="bubble";bubble.textContent=text;
+ m.append(name,bubble);chat.append(m);chat.scrollTop=chat.scrollHeight;
+}
+function setProgress(step,flow){
+ for(let i=0;i<3;i++){const el=document.getElementById("step"+i);el.classList.toggle("active",i===step);el.classList.toggle("done",i<step);el.querySelector(".dot").textContent=i<step?"✓":String(i+1);if(i===step)el.setAttribute("aria-current","step");else el.removeAttribute("aria-current")}
+ for(let i=0;i<4;i++)document.getElementById("flow"+i).classList.toggle("current",i===flow);
+}
+function render(id){
+ const node=nodes[id];current=id;
+ setProgress(node.step,node.flow);
+ message(node.reply,"assistant");
+ status.textContent=node.status||"";status.classList.toggle("show",Boolean(node.status));
+ options.replaceChildren();
+ node.choices.forEach(([label,target],i)=>{const b=document.createElement("button");b.type="button";b.className="option"+(i===0?" primary":"");b.textContent=label;b.addEventListener("click",()=>{if(target==="restart"){reset();return}message(label,"user");render(target==="menu"?"welcome":target)});options.appendChild(b)});
+}
+function reset(){chat.replaceChildren();const time=document.createElement("div");time.className="time";time.textContent="Sessão demonstrativa";chat.append(time);render("welcome")}
+document.getElementById("reset").addEventListener("click",reset);reset();
+</script>
+</body>
+</html>

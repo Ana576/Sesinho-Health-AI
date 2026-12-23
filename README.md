@@ -1,5 +1,7 @@
 ![Sesinho | Health AI & Intelligent Automation](assets/hero.svg)
+[![Experimente o Sesinho](https://img.shields.io/badge/EXPERIMENTE_O_SESINHO-DEMO_INTERATIVA-16AFA5?style=for-the-badge&logo=github&logoColor=white)](https://ana576.github.io/Sesinho-Health-AI/)
 
+*Demonstração interativa do conceito, com respostas simuladas e sem integração clínica ativa.*
 # Sesinho — Health AI & Intelligent Automation
 
 > Conceito de assistente conversacional para acolhimento digital e automação de fluxos de atendimento em saúde, apresentado em contexto de hackathon.
